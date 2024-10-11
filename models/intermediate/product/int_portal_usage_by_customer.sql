@@ -61,4 +61,4 @@ from
 
 where
     p.event <> 'page_ping'
-    and p.app_id = 'occu_portal'
+    and p.app_id = 'occu-portal'
