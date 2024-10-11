@@ -1,0 +1,8 @@
+version: 1
+
+sources:
+  - name: occurds1
+    schema: staging
+    tables:
+      - name: customers
+      - name: users
