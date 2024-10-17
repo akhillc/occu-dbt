@@ -1,4 +1,4 @@
--- models/staging/occurds1/stg_occurds1__users_trf.sql
+-- models/staging/occurds1/base/base_occurds1__users_customers.sql
 
 with customers as (
     select
@@ -35,6 +35,16 @@ users as (
             OR email LIKE '%demo%'
             THEN 'yes' ELSE 'no' END AS is_internal_user_yesno
     from {{ ref('stg_occurds1__users') }}  -- Referencing the staging model for users
+),
+
+created_by_users as (
+    select
+        u1.user_id,
+        u2.id AS created_by_user_userid,
+        u2.first_name || ' ' || u2.last_name AS created_by_user_full_name,
+        u2.customer_id AS created_by_user_customer_id
+    from users u1
+    left join {{ ref('stg_occurds1__users') }} u2 ON u1.created_by_user_id = u2.id
 )
 
 select
@@ -52,6 +62,8 @@ select
     u.department,
     u.title,
     u.created_by_user_id,
+    cbu.created_by_user_full_name,
+    cbu.created_by_user_customer_id,
     u.permissions_set_by_user_id,
     u.deactivated_by_user_id,
     u.last_login_tstamp,
@@ -60,3 +72,4 @@ select
 from 
     users u
     left join customers c on u.customer_id = c.customer_id
+    left join created_by_users cbu ON u.user_id = cbu.user_id

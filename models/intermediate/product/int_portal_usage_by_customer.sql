@@ -1,7 +1,9 @@
+-- models/intermediate/product/int_portal_usage_by_customer.sql
+
 with users as (
     select
         *
-    from {{ ref('stg_occurds1__users_trf') }}  -- Referencing the staging model for users_customers transform
+    from {{ ref('base_occurds1__users_customers') }}  -- Referencing the staging model for users_customers transform
 ),
 
 pageviews as (
