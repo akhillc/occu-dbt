@@ -1,11 +1,4 @@
-Welcome to your new dbt project!
-
-### Using the starter project
-
-Try running the following commands:
-- dbt run
-- dbt test
-
+Code to create internal product / customer analytics code on Occuspace transactional data in rds mysql tables joined with snowplow event data from our digital properties, namely the portal.
 
 ### Resources:
 - Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
