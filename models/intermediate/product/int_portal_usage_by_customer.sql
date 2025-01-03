@@ -6,7 +6,7 @@ with users as (
     from {{ ref('base_occurds1__users_customers') }}  -- Referencing the staging model for users_customers transform
 ),
 
-pageviews as (
+portal_events as (
     select
         *        
     from {{ ref('stg_snowplow__events') }}  -- Referencing the staging model for events
@@ -44,6 +44,7 @@ select
     p.domain_sessionid,
     p.domain_sessionidx,
     p.page_url,
+    p.page_urlpath,
     split_part(p.page_urlpath, '/', 2) as path,
     split_part(p.page_urlpath, '/', 3) as id,
     split_part(p.page_urlpath, '/', 4) as sub_path,
@@ -58,9 +59,8 @@ select
     p.mkt_campaign
 
 from 
-    pageviews p
+    portal_events p
     LEFT JOIN users u ON p.user_id = u.user_id
 
 where
-    p.event <> 'page_ping'
-    and p.app_id = 'occu-portal'
+    p.app_id = 'occu-portal'
