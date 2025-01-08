@@ -9,7 +9,8 @@ with users as (
 portal_events as (
     select
         *        
-    from {{ ref('stg_snowplow__events') }}  -- Referencing the staging model for events
+    from {{ ref('stg_snowplow__events') }} -- Referencing the staging model for events
+    where p.app_id = 'occu-portal' -- including only portal events
 )
 
 select
@@ -46,8 +47,17 @@ select
     p.page_url,
     p.page_urlpath,
     split_part(p.page_urlpath, '/', 2) as path,
-    split_part(p.page_urlpath, '/', 3) as id,
+    split_part(p.page_urlpath, '/', 3) as grouping_id,
     split_part(p.page_urlpath, '/', 4) as sub_path,
+    {{ dbt_utils.get_url_parameter('page_url', 'startDate') }} AS deeplink_start_date,
+    {{ dbt_utils.get_url_parameter('page_url', 'endDate') }} AS deeplink_end_date,
+    {{ dbt_utils.get_url_parameter('page_url', 'daysOfWeek') }} AS deeplink_days_of_week,
+    {{ dbt_utils.get_url_parameter('page_url', 'startHour') }} AS deeplink_start_hour,
+    {{ dbt_utils.get_url_parameter('page_url', 'endHour') }} AS deeplink_end_hour,
+    {{ dbt_utils.get_url_parameter('page_url', 'excludeEmptyHours') }} AS deeplink_exclude_empty_hours,
+    {{ dbt_utils.get_url_parameter('page_url', 'chartType') }} AS deeplink_chart_type,
+    {{ dbt_utils.get_url_parameter('page_url', 'comparisonSpaces') }} AS deeplink_comparison_spaces,
+    {{ dbt_utils.get_url_parameter('page_url', 'showPeak') }} AS deeplink_show_peak
     p.refr_urlpath,
     p.refr_medium,
     p.refr_source,
@@ -61,6 +71,3 @@ select
 from 
     portal_events p
     LEFT JOIN users u ON p.user_id = u.user_id
-
-where
-    p.app_id = 'occu-portal'
