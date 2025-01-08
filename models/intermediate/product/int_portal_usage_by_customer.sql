@@ -10,7 +10,7 @@ portal_events as (
     select
         *        
     from {{ ref('stg_snowplow__events') }} -- Referencing the staging model for events
-    where p.app_id = 'occu-portal' -- including only portal events
+    where app_id = 'occu-portal' -- including only portal events
 )
 
 select
@@ -57,7 +57,7 @@ select
     {{ dbt_utils.get_url_parameter('page_url', 'excludeEmptyHours') }} AS deeplink_exclude_empty_hours,
     {{ dbt_utils.get_url_parameter('page_url', 'chartType') }} AS deeplink_chart_type,
     {{ dbt_utils.get_url_parameter('page_url', 'comparisonSpaces') }} AS deeplink_comparison_spaces,
-    {{ dbt_utils.get_url_parameter('page_url', 'showPeak') }} AS deeplink_show_peak
+    {{ dbt_utils.get_url_parameter('page_url', 'showPeak') }} AS deeplink_show_peak,
     p.refr_urlpath,
     p.refr_medium,
     p.refr_source,
