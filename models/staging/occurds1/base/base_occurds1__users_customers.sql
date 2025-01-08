@@ -40,7 +40,6 @@ users as (
 created_by_users as (
     select
         u1.user_id,
-        u2.id AS created_by_user_userid,
         u2.first_name || ' ' || u2.last_name AS created_by_user_full_name,
         u2.customer_id AS created_by_user_customer_id
     from users u1
