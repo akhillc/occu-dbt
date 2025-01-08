@@ -23,3 +23,7 @@ clean-targets:         # directories to be removed by `dbt clean`
 
 models:
   occu-dbt:
+
+
+seeds:
+  +schema: test_data  # Store seeds (e.g. test_urls.csv) in a separate schema for testing purposes
