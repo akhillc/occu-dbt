@@ -1,4 +1,4 @@
-version: 1
+version: 2
 
 sources:
   - name: occurds1
@@ -6,3 +6,10 @@ sources:
     tables:
       - name: customers
       - name: users
+      - name: api_keys
+      - name: buildings
+      - name: groupings_fa_view
+      - name: signages
+      - name: waitz_locations
+      - name: waitz_sublocations
+      - name: zones_fa_view

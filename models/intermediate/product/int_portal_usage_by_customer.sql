@@ -46,18 +46,25 @@ select
     p.domain_sessionidx,
     p.page_url,
     p.page_urlpath,
-    split_part(p.page_urlpath, '/', 2) as path,
-    split_part(p.page_urlpath, '/', 3) as grouping_id,
-    split_part(p.page_urlpath, '/', 4) as sub_path,
-    {{ dbt_utils.get_url_parameter('page_url', 'startDate') }} AS deeplink_start_date,
-    {{ dbt_utils.get_url_parameter('page_url', 'endDate') }} AS deeplink_end_date,
-    {{ dbt_utils.get_url_parameter('page_url', 'daysOfWeek') }} AS deeplink_days_of_week,
-    {{ dbt_utils.get_url_parameter('page_url', 'startHour') }} AS deeplink_start_hour,
-    {{ dbt_utils.get_url_parameter('page_url', 'endHour') }} AS deeplink_end_hour,
-    {{ dbt_utils.get_url_parameter('page_url', 'excludeEmptyHours') }} AS deeplink_exclude_empty_hours,
-    {{ dbt_utils.get_url_parameter('page_url', 'chartType') }} AS deeplink_chart_type,
-    {{ dbt_utils.get_url_parameter('page_url', 'comparisonSpaces') }} AS deeplink_comparison_spaces,
-    {{ dbt_utils.get_url_parameter('page_url', 'showPeak') }} AS deeplink_show_peak,
+    split_part(p.page_urlpath, '/', 2) as page_path,
+    split_part(p.page_urlpath, '/', 3) as page_grouping_id,
+    split_part(p.page_urlpath, '/', 4) as page_sub_path,
+    case
+		when split_part(p.page_urlpath, '/', 4) = 'occupancy' then 'occupancy'
+		when split_part(p.page_urlpath, '/', 2) = 'live-data' then 'live-data'
+		when split_part(p.page_urlpath, '/', 4) = 'visitors' then 'visitors'
+		when split_part(p.page_urlpath, '/', 4) = 'dwell-time' then 'dwell-time'
+		else null end
+	as data_product_viewed,
+    {{ dbt_utils.get_url_parameter('page_url', 'startDate') }} AS page_deeplink_start_date,
+    {{ dbt_utils.get_url_parameter('page_url', 'endDate') }} AS page_deeplink_end_date,
+    {{ dbt_utils.get_url_parameter('page_url', 'daysOfWeek') }} AS page_deeplink_days_of_week,
+    {{ dbt_utils.get_url_parameter('page_url', 'startHour') }} AS page_deeplink_start_hour,
+    {{ dbt_utils.get_url_parameter('page_url', 'endHour') }} AS page_deeplink_end_hour,
+    {{ dbt_utils.get_url_parameter('page_url', 'excludeEmptyHours') }} AS page_deeplink_exclude_empty_hours,
+    {{ dbt_utils.get_url_parameter('page_url', 'chartType') }} AS page_deeplink_chart_type,
+    {{ dbt_utils.get_url_parameter('page_url', 'comparisonSpaces') }} AS page_deeplink_comparison_spaces,
+    {{ dbt_utils.get_url_parameter('page_url', 'showPeak') }} AS page_deeplink_show_peak,
     p.refr_urlpath,
     p.refr_medium,
     p.refr_source,
